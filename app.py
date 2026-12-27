@@ -330,6 +330,7 @@ async def api_voice_chat(body: dict[str, Any]):
 async def api_voice_control(body: dict[str, Any]):
     action = str(body.get("action") or "").lower()
     if action == "wake": ctx.voice.wake()
+    elif action == "announcer": ctx.voice.start_announcer()
     elif action == "standby": ctx.voice.standby()
     elif action == "mute": ctx.voice.toggle_mute()
     elif action == "lang": ctx.voice.set_language(str(body.get("lang") or "en"))

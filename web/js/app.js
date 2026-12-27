@@ -190,6 +190,7 @@
     S.voiceLang = v.lang || 'en';
     if ($('voice-status-tag')) $('voice-status-tag').textContent = `${v.status || 'STANDBY'} · ${(v.lang || 'en').toUpperCase()}`;
     if ($('btn-v-live')) $('btn-v-live').classList.toggle('active', v.status === 'LIVE');
+    if ($('btn-v-mic')) { const muted = v.mic_muted !== false; $('btn-v-mic').textContent = muted ? '🔇 Mic: MUTED' : '🎙 Mic: LIVE'; $('btn-v-mic').classList.toggle('active', !muted && v.status === 'LIVE'); }
     if ($('btn-v-lang')) $('btn-v-lang').textContent = S.voiceLang === 'ar' ? 'العربية → EN' : 'EN → عربي';
   }
 
