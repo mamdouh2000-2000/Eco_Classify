@@ -1,22 +1,19 @@
 {
-  "status": "AWAITING_COLAB_MODEL",
-  "model_name": "Pending Best YOLO Selection (Colab GPU Ready)",
-  "model_version": "YOLO11n / YOLOv8 \u2014 Slot Ready",
-  "baseline_reported": {
-    "ai_accuracy_pct": 86.67,
-    "correct": 26,
-    "total": 30,
-    "avg_response_s": 1.48,
-    "sorting_success_pct": 93.33,
-    "iot_success_pct": 96.67
-  },
+  "status": "READY",
+  "model_name": "Dual GPU: YOLO11 (mira_exp019.pt) + SigLIP-2 (Trash-Net)",
+  "eval_dataset": "garythung/trashnet (dataset-resized.zip)",
+  "eval_samples": 2527,
+  "accuracy_pct": 95.88,
+  "routing_4stream_accuracy_pct": 96.44,
+  "macro_f1": 0.9532,
+  "mean_confidence": 0.9585,
   "classes_raw": [
-    "Plastic",
-    "Paper",
-    "Cardboard",
-    "Glass",
-    "Metal",
-    "Organic"
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
   ],
   "classes_final": [
     "Plastic",
@@ -24,5 +21,5 @@
     "Paper",
     "Metal"
   ],
-  "notes": "Drop confusion_matrix_vision.csv, vision_metrics.json, Excel sheets, and PNG charts from Eco_Classify_Colab_GPU_Server.ipynb into reports/vision/ \u2014 the Dashboard auto-loads them immediately!"
+  "notes": "Verified on 2,527 real TrashNet images on Colab T4 GPU (6-Class Acc=95.88%, 4-Stream Routing Acc=96.44%, Macro F1=0.9532). Runs alongside YOLO11 MIRA EXP-019 + Gemini Vision tie-breaker."
 }
