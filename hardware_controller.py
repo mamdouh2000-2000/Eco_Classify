@@ -183,6 +183,7 @@ class HardwareController:
         self.running = False
         self._thread: threading.Thread | None = None
         self.started_at = time.monotonic()
+        self.gpio_ready = False
 
         self.simulation_mode = cfg.get_bool("SIMULATION_MODE", False)
         self.hardware_outputs_enabled = cfg.get_bool("HARDWARE_OUTPUTS_ENABLED", False)
@@ -275,6 +276,7 @@ class HardwareController:
                     self.inductive_status = "LIVE"
                 else:
                     self.inductive_status = "PIN_UNASSIGNED"
+                self.gpio_ready = True
             except Exception as exc:
                 logger.warning("GPIO init failed: %s", exc)
                 self.ir_status = "NO_GPIO"
@@ -289,7 +291,7 @@ class HardwareController:
         self.lcd.connect(str(cfg.get_setting("LCD_I2C_ADDR", "")))
 
     def _read_ultrasonic_real(self, trig: int, echo: int) -> tuple[float | None, str]:
-        if not HAS_GPIO:
+        if not self.gpio_ready:
             return None, "NO_GPIO"
         try:
             GPIO.output(trig, GPIO.LOW); time.sleep(0.00005)
@@ -322,7 +324,7 @@ class HardwareController:
     def _apply_motor_hw(self, state: str, speed: int) -> None:
         self.motor_state = state
         self.motor_speed = max(0, min(100, int(speed))) if state == "RUNNING" else 0
-        if not HAS_GPIO or self._pwm is None or not self.hardware_outputs_enabled:
+        if not self.gpio_ready or self._pwm is None or not self.hardware_outputs_enabled:
             return
         try:
             if state == "RUNNING" and self.motor_speed > 0:
@@ -500,7 +502,7 @@ class HardwareController:
             if "ir_triggered" in self.manual_overrides:
                 self.ir_triggered = bool(self.manual_overrides["ir_triggered"])
                 ir_st = "SIMULATED DATA"
-            elif HAS_GPIO and not self.simulation_mode:
+            elif self.gpio_ready and not self.simulation_mode:
                 raw_ir = GPIO.input(cfg.GPIO_PINS["IR_SENSOR"])
                 self.ir_triggered = (raw_ir == 0) if self.ir_active_low else (raw_ir == 1)
                 ir_st = "LIVE"
@@ -512,7 +514,7 @@ class HardwareController:
             if "inductive_metal" in self.manual_overrides:
                 self.inductive_detected = bool(self.manual_overrides["inductive_metal"])
                 ind_st = "SIMULATED DATA"
-            elif HAS_GPIO and cfg.GPIO_PINS.get("INDUCTIVE_SENSOR") is not None and not self.simulation_mode:
+            elif self.gpio_ready and cfg.GPIO_PINS.get("INDUCTIVE_SENSOR") is not None and not self.simulation_mode:
                 raw_ind = GPIO.input(cfg.GPIO_PINS["INDUCTIVE_SENSOR"])
                 self.inductive_detected = (raw_ind == 0) if self.inductive_active_low else (raw_ind == 1)
                 ind_st = "LIVE"
@@ -525,7 +527,7 @@ class HardwareController:
                 ov_k = f"{uk}_cm"
                 if ov_k in self.manual_overrides:
                     d = round(float(self.manual_overrides[ov_k]), 1); st, is_sim = "SIMULATED DATA", True
-                elif HAS_GPIO and not self.simulation_mode:
+                elif self.gpio_ready and not self.simulation_mode:
                     d, st = self._read_ultrasonic_real(cfg.GPIO_PINS[trig_k], cfg.GPIO_PINS[echo_k]); is_sim = False
                 elif self.simulation_mode:
                     d = round(random.uniform(20.0, 40.0), 1) if ((now_m - self._sim_us_last_step) >= 15.0 or self.us_data[uk]["distance_cm"] is None) else self.us_data[uk]["distance_cm"]
@@ -648,6 +650,6 @@ class HardwareController:
             try: self._pwm.stop()
             except Exception: pass
         self.pca.close(); self.lcd.close()
-        if HAS_GPIO:
+        if self.gpio_ready:
             try: GPIO.cleanup()
             except Exception: pass

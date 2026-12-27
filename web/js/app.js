@@ -586,7 +586,18 @@
       ].map((n) => ({ name: n, url: `./reports/sensors/${n}`, title: n.replace(/^\d+_/, '').replace('.png', '').replace(/_/g, ' ') }));
       applyReports({
         sensors: { summary: sSum, cm: parseCsvMatrix(sCm), images: sImgs },
-        vision: { summary: vSum, cm: parseCsvMatrix(vCm), images: [], files: [] },
+        vision: {
+          summary: vSum,
+          cm: parseCsvMatrix(vCm),
+          images: [
+            '01_vision_confusion_matrix.png', '02_vision_per_class_f1.png',
+            '03_vision_4stream_routing_matrix.png', '04_vision_confidence_distribution.png',
+          ].map((n) => ({ name: n, url: `./reports/vision/${n}`, title: n.replace(/^\d+_/, '').replace('.png', '').replace(/_/g, ' ') })),
+          files: [
+            { name: 'confusion_matrix_vision.csv', url: './reports/vision/confusion_matrix_vision.csv' },
+            { name: 'classification_report_vision.csv', url: './reports/vision/classification_report_vision.csv' },
+          ],
+        },
       });
     } catch (_) {}
     // Auto-probe live_url.json every 15s to jump straight to LIVE Pi when powered on!
