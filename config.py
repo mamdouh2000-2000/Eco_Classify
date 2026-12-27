@@ -226,7 +226,8 @@ GEMINI_LIVE_MODELS = [
     "gemini-2.5-flash-native-audio-preview-09-2025",
 ]
 GEMINI_VOICE_NAME = str(get_setting("GEMINI_VOICE_NAME", "Aoede"))
-GEMINI_VISION_MODEL = str(get_setting("GEMINI_VISION_MODEL", "gemini-2.5-flash"))
+GEMINI_VISION_MODEL = str(get_setting("GEMINI_VISION_MODEL", "gemini-3.5-flash-lite"))
+GEMINI_TEXT_MODELS = [GEMINI_VISION_MODEL, "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.0-flash"]
 GOOGLE_GENAI_API_VERSION = str(get_setting("GOOGLE_GENAI_API_VERSION", "v1beta"))
 CODECRAFT_BASE_URLS = ["https://codecraftapi.com/v1", "https://www.codecraftapi.com/v1"]
 

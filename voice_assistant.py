@@ -178,8 +178,19 @@ class EcoVoiceAssistant:
                 client = genai.Client(api_key=api_key)
                 snap = self.ctx.hw.get_snapshot()
                 ctx_json = json.dumps({"mode": snap["mode"], "motor": snap["motor"], "ir": snap["ir"]["state"], "bins": {k: {"bin": v["bin"], "cm": v["distance_cm"], "fill_pct": v["fill_pct"], "full": v["full"]} for k, v in snap["ultrasonics"].items()}, "sensor_ai": snap["sensor_ai"]["display_name"], "metrics": db.get_metrics(), "active_user": self.ctx.active_user, "top_recyclers": db.get_leaderboard(3)["users"], "actions": tool_notes}, ensure_ascii=False)
-                resp = client.models.generate_content(model=cfg.GEMINI_VISION_MODEL, contents=f"{self._build_system_prompt()}\n\nLive Context: {ctx_json}\n\nUser: {text}\nRespond concisely and warmly.")
-                reply = (getattr(resp, "text", "") or "").strip()
+                prompt_txt = f"{self._build_system_prompt()}\n\nLive Context: {ctx_json}\n\nUser: {text}\nRespond concisely and warmly."
+                reply, last_exc = "", None
+                for _m in dict.fromkeys(getattr(cfg, "GEMINI_TEXT_MODELS", [cfg.GEMINI_VISION_MODEL, "gemini-3.5-flash-lite"])):
+                    try:
+                        resp = client.models.generate_content(model=_m, contents=prompt_txt)
+                        reply = (getattr(resp, "text", "") or "").strip()
+                        if reply:
+                            cfg.GEMINI_VISION_MODEL = _m
+                            break
+                    except Exception as _e:
+                        last_exc = _e
+                if not reply and last_exc:
+                    raise last_exc
             except Exception as exc:
                 reply = f"Status ready. {'; '.join(tool_notes)} (Gemini note: {exc})".strip()
         else:
