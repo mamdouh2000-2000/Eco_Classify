@@ -1,0 +1,82 @@
+{
+  "0": {
+    "state_id": 0,
+    "state_name": "IDLE_STANDBY",
+    "display_name": "Idle / Power-Saving Standby",
+    "alert_level": 0,
+    "servo_target": "NONE",
+    "advice": "Conveyor belt clear and resting in power-saving standby."
+  },
+  "1": {
+    "state_id": 1,
+    "state_name": "SORT_PLASTIC_S3",
+    "display_name": "Routing Plastic -> Servo 3 (CH2)",
+    "alert_level": 0,
+    "servo_target": "SERVO_3",
+    "advice": "IR detected item; Plastic confirmed -> Actuate Servo 3 (inverted) to Bin 1."
+  },
+  "2": {
+    "state_id": 2,
+    "state_name": "SORT_GLASS_S2",
+    "display_name": "Routing Glass -> Servo 2 (CH1)",
+    "alert_level": 0,
+    "servo_target": "SERVO_2",
+    "advice": "IR detected item; Glass confirmed -> Actuate Servo 2 to Bin 2."
+  },
+  "3": {
+    "state_id": 3,
+    "state_name": "SORT_PAPER_S1",
+    "display_name": "Routing Paper -> Servo 1 (CH0)",
+    "alert_level": 0,
+    "servo_target": "SERVO_1",
+    "advice": "IR detected item; Paper/Cardboard confirmed -> Actuate Servo 1 to Bin 3."
+  },
+  "4": {
+    "state_id": 4,
+    "state_name": "SORT_METAL_PASSTHROUGH",
+    "display_name": "Routing Metal -> Pass-Through",
+    "alert_level": 0,
+    "servo_target": "PASS",
+    "advice": "Metal verified (Vision + Inductive fusion) -> No servo; pass straight to Bin 4."
+  },
+  "5": {
+    "state_id": 5,
+    "state_name": "BIN_1_PLASTIC_FULL",
+    "display_name": "ALERT: Bin 01 (Plastic) FULL",
+    "alert_level": 2,
+    "servo_target": "PAUSE",
+    "advice": "Ultrasonic 1 below 15 cm threshold! Empty Plastic Bin 01 and notify operator."
+  },
+  "6": {
+    "state_id": 6,
+    "state_name": "BIN_2_GLASS_FULL",
+    "display_name": "ALERT: Bin 02 (Glass) FULL",
+    "alert_level": 2,
+    "servo_target": "PAUSE",
+    "advice": "Ultrasonic 2 below 15 cm threshold! Empty Glass Bin 02 and notify operator."
+  },
+  "7": {
+    "state_id": 7,
+    "state_name": "BIN_3_PAPER_FULL",
+    "display_name": "ALERT: Bin 03 (Paper) FULL",
+    "alert_level": 2,
+    "servo_target": "PAUSE",
+    "advice": "Ultrasonic 3 below 15 cm threshold! Empty Paper Bin 03 and notify operator."
+  },
+  "8": {
+    "state_id": 8,
+    "state_name": "BIN_4_METAL_FULL",
+    "display_name": "ALERT: Bin 04 (Metal) FULL",
+    "alert_level": 2,
+    "servo_target": "PAUSE",
+    "advice": "Ultrasonic 4 below 15 cm threshold! Empty Metal Bin 04 and notify operator."
+  },
+  "9": {
+    "state_id": 9,
+    "state_name": "UNCERTAIN_OR_BELT_HOLD",
+    "display_name": "Uncertain Item / Safety Review",
+    "alert_level": 1,
+    "servo_target": "HOLD",
+    "advice": "Low vision confidence (<0.75) or sensor mismatch \u2014 hold mechanical sorting & verify with Gemini Vision."
+  }
+}

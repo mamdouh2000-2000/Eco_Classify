@@ -1,0 +1,28 @@
+{
+  "status": "AWAITING_COLAB_MODEL",
+  "model_name": "Pending Best YOLO Selection (Colab GPU Ready)",
+  "model_version": "YOLO11n / YOLOv8 \u2014 Slot Ready",
+  "baseline_reported": {
+    "ai_accuracy_pct": 86.67,
+    "correct": 26,
+    "total": 30,
+    "avg_response_s": 1.48,
+    "sorting_success_pct": 93.33,
+    "iot_success_pct": 96.67
+  },
+  "classes_raw": [
+    "Plastic",
+    "Paper",
+    "Cardboard",
+    "Glass",
+    "Metal",
+    "Organic"
+  ],
+  "classes_final": [
+    "Plastic",
+    "Glass",
+    "Paper",
+    "Metal"
+  ],
+  "notes": "Drop confusion_matrix_vision.csv, vision_metrics.json, Excel sheets, and PNG charts from Eco_Classify_Colab_GPU_Server.ipynb into reports/vision/ \u2014 the Dashboard auto-loads them immediately!"
+}

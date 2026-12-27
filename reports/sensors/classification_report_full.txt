@@ -1,0 +1,20 @@
+=== ECO CLASSIFY AI — 300,000-ROW SENSOR & SORTING EDGE-AI REPORT ===
+Accuracy=99.42% | Macro F1=0.9942 | ROC-AUC=0.99986 | Fast-Forest=0.0658 ms
+Binary Bin-Full/Hold Alert: Acc=99.54% | F1=0.9954 | Brier=0.00413
+
+              precision    recall  f1-score   support
+
+        IDLE       1.00      1.00      1.00      6000
+    PLAST_S3       0.99      0.99      0.99      6000
+    GLASS_S2       0.99      0.99      0.99      6000
+    PAPER_S1       0.99      1.00      0.99      6000
+    METAL_PT       1.00      1.00      1.00      6000
+     BIN1_FL       1.00      1.00      1.00      6000
+     BIN2_FL       1.00      1.00      1.00      6000
+     BIN3_FL       1.00      1.00      1.00      6000
+     BIN4_FL       1.00      1.00      1.00      6000
+      UNCERT       0.98      0.97      0.97      6000
+
+    accuracy                           0.99     60000
+   macro avg       0.99      0.99      0.99     60000
+weighted avg       0.99      0.99      0.99     60000

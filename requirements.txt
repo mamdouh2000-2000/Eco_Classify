@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+websockets
+numpy
+opencv-python-headless
+scikit-learn
+joblib
+matplotlib
+openpyxl
+reportlab
+google-genai
+sounddevice
+smbus2

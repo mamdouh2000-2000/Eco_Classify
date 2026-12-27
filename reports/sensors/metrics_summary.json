@@ -1,0 +1,95 @@
+{
+  "model_name": "Eco Classify Sensor & Sorting Random Forest (48 Trees -> Fast-Forest)",
+  "dataset_rows": 300000,
+  "train_rows": 240000,
+  "test_rows": 60000,
+  "num_classes": 10,
+  "class_names": [
+    "IDLE",
+    "PLAST_S3",
+    "GLASS_S2",
+    "PAPER_S1",
+    "METAL_PT",
+    "BIN1_FL",
+    "BIN2_FL",
+    "BIN3_FL",
+    "BIN4_FL",
+    "UNCERT"
+  ],
+  "features": [
+    "ir_triggered",
+    "inductive_metal",
+    "us1_plastic_cm",
+    "us2_glass_cm",
+    "us3_paper_cm",
+    "us4_metal_cm",
+    "motor_speed_pct",
+    "vision_class_id",
+    "vision_confidence",
+    "belt_load_score"
+  ],
+  "accuracy": 0.99422,
+  "macro_f1": 0.99421,
+  "macro_precision": 0.99421,
+  "macro_recall": 0.99422,
+  "macro_roc_auc": 0.99986,
+  "log_loss": 0.05124,
+  "binary_alert_accuracy": 0.9954,
+  "binary_alert_f1": 0.99539,
+  "brier_score": 0.00413,
+  "fast_ms": 0.0658,
+  "sklearn_ms": 18.211,
+  "threshold_curve": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.99557,
+      "coverage": 0.99665
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.99661,
+      "coverage": 0.99372
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.99739,
+      "coverage": 0.9909
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.99789,
+      "coverage": 0.98738
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.99815,
+      "coverage": 0.98243
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.99841,
+      "coverage": 0.97663
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.99863,
+      "coverage": 0.96427
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.99897,
+      "coverage": 0.94095
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.9993,
+      "coverage": 0.90838
+    },
+    {
+      "threshold": 0.95,
+      "accuracy": 0.99979,
+      "coverage": 0.7113
+    }
+  ],
+  "runtime_seconds": 37.5
+}

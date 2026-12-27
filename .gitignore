@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+data/*.sqlite3*
+data/*.db
+data/runtime_config.json
+data/sensor_300k_dataset.csv
+models/sensor_rf_model.joblib
+models/waste/*.pt
+logs/
+*.log

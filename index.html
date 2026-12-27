@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06121b" />
+  <meta name="description" content="Eco Classify AI — Hybrid Computer Vision, Raspberry Pi 4 Embedded Automation, 300k Sensor AI & Gamified Recycling Platform." />
+  <title>Eco Classify AI | Intelligent Waste Sorting Platform</title>
+  <link rel="icon" href="./web/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./web/css/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="grid-overlay"></div>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION HEADER (6 DEDICATED PAGES)
+       ======================================================================== -->
+  <header class="site-header">
+    <a class="brand" href="#overview" onclick="EcoUI.openPage('overview');return false;" aria-label="Eco Classify Home">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5.5 39.5 14v20L24 42.5 8.5 34V14L24 5.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M24 13v8.5m0 0 7-4m-7 4-7-4M17 27l7 4 7-4M24 31v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 13.5 36 16v5.5" stroke="#8CF6D5" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="brand-text"><strong>ECO<span>·</span>CLASSIFY</strong><small>AI WASTE SORTING · PI 4</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" data-page="overview">01 Overview</a>
+      <a class="nav-link" data-page="vision">02 AI Vision</a>
+      <a class="nav-link" data-page="hardware">03 Hardware &amp; Lab</a>
+      <a class="nav-link" data-page="analytics">04 AI Analytics</a>
+      <a class="nav-link" data-page="leaderboard">05 Leaderboard &amp; Logs</a>
+      <a class="nav-link" data-page="settings">06 Cloud &amp; Setup</a>
+    </nav>
+    <div class="header-tools">
+      <span class="connection-pill" id="connection-pill"><i></i><span id="connection-label">CONNECTING...</span></span>
+      <span class="header-clock" id="clock">--:--:--</span>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         PAGE 1: OVERVIEW, DESIGN REQUIREMENTS, MATERIALS, WORKFLOW & TEAM
+         ====================================================================== -->
+    <div id="page-overview" class="page-section active-page">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> STEM MENOFIA · GROUP 20311 · 2026/2027</div>
+          <div class="hero-title-wrap"><h1>Waste has a<br/><em>smarter next life.</em></h1><span class="hero-index">01 / ECO</span></div>
+          <p class="hero-description">An autonomous Raspberry Pi 4 production line uniting Hybrid Cloud GPU YOLO + Gemini Vision, 300,000-row Edge Sensor AI, PCA9685 mechanical routing, and gamified circular-economy recycling.</p>
+          <div class="hero-tags"><span>COLAB GPU YOLO</span><span>GEMINI VISION + LIVE</span><span>RASPBERRY PI 4</span><span>300K SENSOR AI</span><span>TELEGRAM + LEADERBOARD</span></div>
+          <div class="hero-actions">
+            <button class="button button-primary" onclick="EcoUI.openPage('vision')">Launch AI Vision Console <span>↗</span></button>
+            <button class="button button-outline" onclick="EcoUI.openPage('hardware')">Open Manual Lab &amp; Sensors <span>⚙</span></button>
+            <button class="button button-quiet" onclick="EcoUI.openPage('analytics')">AI Matrices &amp; Results <span>↓</span></button>
+          </div>
+          <div class="hero-note"><span class="pulse-dot"></span><span>FOUR MATERIAL STREAMS</span><b>METAL (PASS) / PLASTIC (S3) / GLASS (S2) / PAPER (S1)</b></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of smart waste sorting conveyor">
+          <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-cross cross-a"></div><div class="art-cross cross-b"></div>
+          <div class="art-label label-top"><span>HYBRID VISION / 01</span><b>COLAB + GEMINI</b></div>
+          <div class="conveyor-scene">
+            <div class="scan-beam"></div>
+            <div class="camera-unit"><span class="camera-lens"></span><span class="camera-led"></span></div>
+            <div class="belt-top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="belt-side"></div>
+            <div class="waste-item item-bottle"><span></span></div>
+            <div class="waste-item item-can"><span></span></div>
+            <div class="waste-item item-paper"><span></span><i></i></div>
+            <div class="sorting-arm"><span></span><b></b></div>
+            <div class="bin bin-plastic"><i>S3</i><b>PLASTIC</b></div>
+            <div class="bin bin-glass"><i>S2</i><b>GLASS</b></div>
+            <div class="bin bin-paper"><i>S1</i><b>PAPER</b></div>
+            <div class="bin bin-metal"><i>PASS</i><b>METAL</b></div>
+          </div>
+          <div class="art-label label-bottom"><span>CLASSIFY → ROUTE → REWARD</span><b>PI 4 LIVE TELEMETRY</b></div>
+          <div class="art-coordinate">31° 06' / 30° 56'<br/>MENOFIA · EGYPT</div>
+        </div>
+        <div class="hero-bottomline"><span>01 — PROJECT OVERVIEW</span><span>RASPBERRY PI 4 STANDALONE ARCHITECTURE</span><span>ZERO-LAPTOP DEPLOYMENT</span></div>
+      </section>
+
+      <!-- Live System Summary Strip (Real Database Numbers) -->
+      <section class="section-wrap results-strip">
+        <div class="section-kicker"><span>LIVE SYSTEM TELEMETRY SUMMARY</span><span class="kicker-line"></span><small id="ov-mode-label">REAL HARDWARE MODE</small></div>
+        <div class="headline-metrics">
+          <article class="headline-card"><div class="headline-top"><span>LIVE DETECTIONS</span><span class="metric-symbol">◎</span></div><strong id="ov-det">0</strong><div class="headline-foot"><b id="ov-sorted">0 sorted</b><span>SQLite verified records</span></div><div class="progress-track"><i style="width:100%"></i></div></article>
+          <article class="headline-card"><div class="headline-top"><span>SENSOR EDGE AI (300K)</span><span class="metric-symbol">✳</span></div><strong id="ov-sensor-acc">99.42<span>%</span></strong><div class="headline-foot"><b id="ov-sensor-lat">0.06 ms</b><span>10-state Fast-Forest on Pi 4</span></div><div class="progress-track"><i style="width:99.4%"></i></div></article>
+          <article class="headline-card"><div class="headline-top"><span>CONVEYOR &amp; ROUTER</span><span class="metric-symbol">⚙</span></div><strong id="ov-motor">STOPPED</strong><div class="headline-foot"><b id="ov-ai-state">IDLE_STANDBY</b><span>Safe boot lock</span></div><div class="progress-track"><i style="width:65%"></i></div></article>
+          <article class="headline-card"><div class="headline-top"><span>RECYCLING POINTS</span><span class="metric-symbol">★</span></div><strong id="ov-pts">0</strong><div class="headline-foot"><b id="ov-user">Eco Guest</b><span>Active leaderboard user</span></div><div class="progress-track"><i style="width:82%"></i></div></article>
+        </div>
+      </section>
+
+      <!-- Poster-Reported 2026 Experimental Results (Strictly Separate!) -->
+      <section class="section-wrap results-strip">
+        <div class="section-kicker"><span>DOCUMENTED EXPERIMENTAL EVALUATION</span><span class="kicker-line"></span><small>POSTER-REPORTED TESTS / 2026</small></div>
+        <div class="headline-metrics">
+          <article class="headline-card"><div class="headline-top"><span>AI MODEL ACCURACY</span><span class="metric-symbol">✳</span></div><strong>86.67<span>%</span></strong><div class="headline-foot"><b>26 / 30</b><span>correctly classified</span></div><div class="progress-track"><i style="width:86.67%"></i></div></article>
+          <article class="headline-card"><div class="headline-top"><span>AVERAGE RESPONSE TIME</span><span class="metric-symbol">◷</span></div><strong>1.48<span class="unit">s</span></strong><div class="headline-foot"><b>5 trials</b><span>reported baseline average</span></div><div class="progress-track"><i style="width:74%"></i></div></article>
+          <article class="headline-card"><div class="headline-top"><span>AUTOMATIC SORTING SUCCESS</span><span class="metric-symbol">↗</span></div><strong>93.33<span>%</span></strong><div class="headline-foot"><b>14 / 15</b><span>successfully sorted</span></div><div class="progress-track"><i style="width:93.33%"></i></div></article>
+          <article class="headline-card"><div class="headline-top"><span>IOT TRANSMISSION SUCCESS</span><span class="metric-symbol">⌁</span></div><strong>96.67<span>%</span></strong><div class="headline-foot"><b>29 / 30</b><span>records uploaded</span></div><div class="progress-track"><i style="width:96.67%"></i></div></article>
+        </div>
+        <p class="metric-footnote"><span>ⓘ</span> Poster-reported 2026 figures are intentionally kept separate from live dashboard detections and the 300,000-row Sensor Edge-AI training results.</p>
+      </section>
+
+      <!-- Engineering Targets -->
+      <section class="section-wrap section-block">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM DESIGN / ENGINEERING TARGETS</div><h2>Designed around<br/><em>measurable requirements.</em></h2><p>Engineering requirements compared honestly against documented test figures and verified Raspberry Pi 4 GPIO architecture.</p></div><div class="heading-side-note"><span>02</span><small>DESIGN<br/>SPEC</small></div></div>
+        <div class="requirement-grid">
+          <article class="requirement-card req-green"><div class="req-icon">◎</div><div class="req-code">REQ / 01</div><div class="req-label">AI SORTING ACCURACY</div><div class="req-value">&gt; 80<span>%</span></div><div class="req-sub">Poster baseline <b>86.67%</b> (26/30) + Hybrid Gemini Vision verification for uncertain frames.</div><div class="req-status status-met">TARGET MET</div></article>
+          <article class="requirement-card req-cyan"><div class="req-icon">◷</div><div class="req-code">REQ / 02</div><div class="req-label">SYSTEM RESPONSE TIME</div><div class="req-value">≤ 1.0<span>s</span></div><div class="req-sub">Baseline <b>1.48 s</b>; upgraded via Colab Cloud GPU YOLO &amp; <b>0.06 ms</b> Fast-Forest Sensor AI.</div><div class="req-status status-review">OPTIMIZED VIA GPU</div></article>
+          <article class="requirement-card req-violet"><div class="req-icon">⌁</div><div class="req-code">REQ / 03</div><div class="req-label">I/O &amp; DATA RELIABILITY</div><div class="req-value">≥ 89<span>%</span></div><div class="req-sub">IoT transmission success <b>96.67%</b> (29/30) + WAL SQLite auto-recovery + Cloudflare HTTPS.</div><div class="req-status status-met">TARGET MET</div></article>
+          <article class="requirement-card req-orange"><div class="req-icon">⇢</div><div class="req-code">REQ / 04</div><div class="req-label">MECHANICAL ROUTING</div><div class="req-value">93.3<span>%</span></div><div class="req-sub">14/15 sorted correctly + <b>0.75</b> sorting confidence lock &amp; anti-duplicate cooldown protection.</div><div class="req-status status-met">VERIFIED</div></article>
+        </div>
+
+        <div class="specification-panel">
+          <div class="spec-panel-head"><div><span class="panel-overline">CENTRALIZED VERIFIED PINOUT &amp; ROUTING REGISTER</span><h3>Raspberry Pi 4 GPIO &amp; PCA9685 Map</h3></div><span class="pending-tag">BCM NUMBERING</span></div>
+          <div class="spec-table">
+            <div class="spec-row spec-header"><span>SUBSYSTEM</span><span>VERIFIED PINS / CHANNEL</span><span>FUNCTION &amp; SAFETY NOTE</span></div>
+            <div class="spec-row"><span>DC Gear Motor (L298N)</span><b>IN1: GPIO17 · IN2: GPIO27 · ENA: GPIO18</b><em>0–100% PWM speed; starts STOPPED</em></div>
+            <div class="spec-row"><span>IR Presence Sensor</span><b>BCM GPIO23 (Physical Pin 16)</b><em>Conveyor object detection trigger</em></div>
+            <div class="spec-row"><span>Ultrasonic 1 (Bin 01 Plastic)</span><b>TRIG: GPIO5 · ECHO: GPIO6</b><em>Real hardware (use 5V→3.3V divider on ECHO)</em></div>
+            <div class="spec-row"><span>Ultrasonic 2 (Bin 02 Glass)</span><b>TRIG: GPIO13 · ECHO: GPIO16</b><em>Real hardware (NO ECHO / OUT OF RANGE safe)</em></div>
+            <div class="spec-row"><span>Ultrasonic 3 &amp; 4 (Paper / Metal)</span><b>SIMULATED DATA (Software)</b><em>Saves Pi power rails; editable in Manual Lab</em></div>
+            <div class="spec-row"><span>PCA9685 3× Servos (I2C 0x40)</span><b>S1=CH0 (Paper) · S2=CH1 (Glass) · S3=CH2 (Plastic)</b><em>Home=90°; Servo 3 inverted; Metal=Pass-through</em></div>
+            <div class="spec-row"><span>Inductive Metal Sensor</span><b>Configurable GPIO + Vision Cross-Fusion</b><em>4mm physical range fused with Vision Metal AI</em></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow & Team -->
+      <section class="section-wrap section-block workflow-section">
+        <div class="section-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM WORKFLOW / END-TO-END PROCESS</div><h2>From first signal<br/><em>to the right bin.</em></h2></div><div class="heading-side-note"><span>03</span><small>PROCESS<br/>FLOW</small></div></div>
+        <div class="workflow-grid">
+          <article><span>01</span><div class="workflow-icon">◉</div><h3>IR &amp; Camera Capture</h3><p>IR (GPIO23) detects an item and captures from Pi Camera, Mobile Camera, or Upload.</p></article>
+          <article><span>02</span><div class="workflow-icon">✳</div><h3>Hybrid Cloud + VLM AI</h3><p>Colab GPU YOLO runs first; any confidence &lt; 0.75 is instantly cross-verified by Gemini Vision.</p></article>
+          <article><span>03</span><div class="workflow-icon">⬡</div><h3>Metal &amp; Safety Lock</h3><p>Inductive sensor + Vision verify Metal; low confidence holds safely as UNCERTAIN / NO_SORT.</p></article>
+          <article><span>04</span><div class="workflow-icon">⌖</div><h3>Smart Servo Routing</h3><p>Metal passes straight (no servo); Plastic→S3 (inverted), Glass→S2, Paper→S1.</p></article>
+          <article><span>05</span><div class="workflow-icon">★</div><h3>Points, Bins &amp; Voice</h3><p>Awards Leaderboard points, alerts Telegram, monitors 4 bins (&lt;15cm), and speaks via Gemini Live.</p></article>
+        </div>
+      </section>
+
+      <section class="section-wrap section-block team-section" id="team">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE PEOPLE BEHIND THE PROTOTYPE</div><h2>Small team.<br/><em>Big circular thinking.</em></h2><p>Three workstreams, one shared goal: making waste recovery intelligent, verifiable, and accessible.</p></div><div class="heading-side-note"><span>04</span><small>OUR<br/>TEAM</small></div></div>
+        <div class="team-grid">
+          <article class="team-card team-cyan" data-tilt><div class="team-card-top"><span>TEAM / 01</span><span class="team-orbit-label">HARDWARE</span></div><div class="team-portrait"><div class="portrait-ring"></div><img src="./web/images/team/haneen.jpg" alt="Haneen Hossam" onerror="this.style.display='none';"/><div class="portrait-placeholder"><span>H</span><small>ADD<br/>haneen.jpg</small></div><div class="portrait-scan"></div></div><div class="team-card-content"><div class="team-role">HARDWARE &amp; INTEGRATION</div><h3>Haneen Hossam</h3><p>Prototype assembly, Raspberry Pi 4 wiring, PCA9685 servos, and sensor integration.</p><div class="team-card-foot"><span>RASPBERRY PI / MECHANICS</span><b>↗</b></div></div></article>
+          <article class="team-card team-violet" data-tilt><div class="team-card-top"><span>TEAM / 02</span><span class="team-orbit-label">SOFTWARE</span></div><div class="team-portrait"><div class="portrait-ring"></div><img src="./web/images/team/jana.jpg" alt="Jana Salama" onerror="this.style.display='none';"/><div class="portrait-placeholder"><span>J</span><small>ADD<br/>jana.jpg</small></div><div class="portrait-scan"></div></div><div class="team-card-content"><div class="team-role">AI &amp; SOFTWARE DEVELOPMENT</div><h3>Jana Salama</h3><p>Computer vision, Colab GPU integration, dashboard engineering, and Edge AI logic.</p><div class="team-card-foot"><span>AI / WEB / DATA</span><b>↗</b></div></div></article>
+          <article class="team-card team-green" data-tilt><div class="team-card-top"><span>TEAM / 03</span><span class="team-orbit-label">COMMUNICATION</span></div><div class="team-portrait"><div class="portrait-ring"></div><img src="./web/images/team/sama.jpg" alt="Salma Mohammed" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./web/images/team/salma.jpg';}else{this.style.display='none';}"/><div class="portrait-placeholder"><span>S</span><small>ADD<br/>sama.jpg</small></div><div class="portrait-scan"></div></div><div class="team-card-content"><div class="team-role">POSTERS, DOCUMENTATION &amp; PORTFOLIO</div><h3>Salma Mohammed</h3><p>Project presentation, visual identity, posters, experimental evaluation, and portfolio.</p><div class="team-card-foot"><span>DESIGN / REPORTING</span><b>↗</b></div></div></article>
+        </div>
+        <p class="team-photo-note"><span>＋</span> Upload portraits to <code>web/images/team/</code> as <b>haneen.jpg</b>, <b>jana.jpg</b>, and <b>sama.jpg</b> (or <b>salma.jpg</b>) on GitHub to populate automatically.</p>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 2: LIVE AI VISION (PI CAM + MOBILE/BROWSER CAM + UPLOAD + GEMINI)
+         ====================================================================== -->
+    <div id="page-vision" class="page-section">
+      <section class="section-wrap section-block" style="padding-top:36px;border-top:0;">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HYBRID 3-TIER COMPUTER VISION CONSOLE</div><h2>See the line<br/><em>think in real time.</em></h2><p>Capture from Raspberry Pi Camera, open your Phone/Laptop Browser Camera remotely, or upload any photo. Colab GPU YOLO runs first and Gemini Vision cross-verifies any confidence below 75%.</p></div><div class="heading-side-note"><span>02</span><small>HYBRID<br/>VISION</small></div></div>
+
+        <div class="mode-banner">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="mode-badge" id="vis-colab-badge">COLAB YOLO: CHECKING</span>
+            <span class="mode-badge" id="vis-gemini-badge">GEMINI VISION: CHECKING</span>
+            <span class="mode-badge">AI CONF ≥ <b id="vis-ai-conf">0.35</b></span>
+            <span class="mode-badge sim">SORT LOCK ≥ <b id="vis-sort-conf">0.75</b></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font:9px var(--mono);color:var(--muted);">ACTIVE RECYCLER:</span>
+            <input id="vision-user-input" class="eco-input" style="width:160px;padding:6px 10px;" value="Eco Guest" placeholder="Your name..." />
+            <button class="button button-outline button-small" onclick="EcoUI.setActiveUser('vision-user-input')">Set User</button>
+          </div>
+        </div>
+
+        <div class="live-grid">
+          <article class="live-camera-panel">
+            <div class="panel-head">
+              <div><span class="panel-overline">MULTI-SOURCE CAMERA INPUT</span><h3>Live Inspection Feed</h3></div>
+              <span class="camera-state" id="camera-state"><i></i> STANDBY</span>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+              <button class="button button-primary button-small" id="btn-src-pi" onclick="EcoUI.selectCameraMode('pi')">🍓 Raspberry Pi Cam</button>
+              <button class="button button-outline button-small" id="btn-src-mobile" onclick="EcoUI.selectCameraMode('browser')">📱 Mobile / Browser Cam</button>
+              <label class="button button-outline button-small" style="cursor:pointer;">📁 Upload Photo<input type="file" id="upload-photo-input" accept="image/*" hidden onchange="EcoUI.handleImageUpload(this)" /></label>
+            </div>
+            <div class="camera-stage" id="camera-stage">
+              <video id="browser-video" autoplay muted playsinline></video>
+              <img id="pi-camera-stream" alt="Raspberry Pi Live Camera" />
+              <img id="upload-preview-img" alt="Uploaded Preview" />
+              <div class="camera-placeholder" id="camera-placeholder">
+                <div class="camera-target"><i></i><b></b><span></span></div>
+                <strong>Select Pi Camera, Mobile Camera, or Upload a Photo</strong>
+                <small id="camera-help">Works live on Raspberry Pi 4 and remotely from any smartphone over Cloudflare HTTPS.</small>
+              </div>
+              <div class="camera-overlay"><span id="cam-overlay-src">CAM / ECO-01</span><span id="camera-resolution">STANDBY</span><span>HYBRID AI</span></div>
+              <div class="camera-corners"><i></i><i></i><i></i><i></i></div>
+              <div class="camera-scanline"></div>
+            </div>
+            <div class="camera-controls">
+              <div class="camera-buttons">
+                <button class="button button-primary" id="analyze-frame" onclick="EcoUI.analyzeCurrentFrame('classify')">🔍 Analyze &amp; Classify <span>↗</span></button>
+                <button class="button button-outline" onclick="EcoUI.analyzeCurrentFrame('belt_check')">⚡ Check Belt Empty (Power Save)</button>
+                <button class="button button-quiet" onclick="EcoUI.stopCameras()">Disconnect</button>
+              </div>
+              <span class="source-label" id="camera-source-label">SOURCE: STANDBY</span>
+            </div>
+          </article>
+
+          <article class="inference-panel">
+            <div class="panel-head"><div><span class="panel-overline">AI INFERENCE &amp; SORTING DECISION ENGINE</span><h3>Latest Classification</h3></div><span class="model-tag" id="model-tag">READY</span></div>
+            <div class="inference-empty" id="inference-empty"><div class="empty-orbit"><span>◎</span><i></i><b></b></div><strong>Awaiting a waste sample</strong><p>Capture from camera or upload an image to run Colab YOLO + Gemini Vision verification and earn recycling points.</p></div>
+            <div class="inference-result hidden" id="inference-result">
+              <div class="result-category">
+                <div class="category-symbol" id="result-symbol">♻</div>
+                <div><small>FINAL MAPPED STREAM</small><strong id="result-category">—</strong></div>
+                <span class="confidence-tag" id="result-confidence">—</span>
+              </div>
+              <div class="result-data">
+                <div><small>AI ENGINE USED</small><b id="result-engine">—</b></div>
+                <div><small>RAW LABEL</small><b id="result-raw">—</b></div>
+                <div><small>RESPONSE TIME</small><b id="result-time">—</b></div>
+                <div><small>SORT DECISION</small><b id="result-decision">—</b></div>
+                <div><small>MECHANICAL ROUTE</small><b id="result-route">—</b></div>
+                <div><small>POINTS AWARDED</small><b id="result-points" style="color:var(--mint);">+0 pts</b></div>
+              </div>
+              <div class="result-warning" id="result-warning">—</div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                <button class="button button-outline button-small" onclick="EcoUI.triggerManualSortFromLast()">⚙ Execute This Route Now</button>
+              </div>
+            </div>
+
+            <div class="live-category-block">
+              <div class="mini-section-head"><span>LIVE RECORDED DISTRIBUTION</span><b id="live-total">0 DETECTIONS</b></div>
+              <div class="live-category-chart"><canvas id="live-category-chart" width="560" height="150"></canvas></div>
+              <div class="category-counts">
+                <span><i class="dot-plastic"></i>Plastic <b id="live-plastic">0</b></span>
+                <span><i class="dot-glass"></i>Glass <b id="live-glass">0</b></span>
+                <span><i class="dot-paper"></i>Paper <b id="live-paper">0</b></span>
+                <span><i class="dot-metal"></i>Metal <b id="live-metal">0</b></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Verified 6-to-4 Class Mapping & Routing Table -->
+        <div class="eco-card" style="margin-top:14px;">
+          <span class="panel-overline">VERIFIED 6-CLASS TO 4-STREAM ROUTING MATRIX</span>
+          <h3>Mechanical Sorting Rules &amp; Recycling Points Economy</h3>
+          <div class="routing-grid">
+            <div class="route-card"><small>BIN 04 · +25 POINTS</small><strong>⬡ Metal</strong><p>Raw: Metal, Can, Aluminum, Steel.<br/><b>Action:</b> PASS-THROUGH (No Servo). Fused with Inductive Sensor.</p></div>
+            <div class="route-card"><small>BIN 01 · +10 POINTS</small><strong>♻ Plastic</strong><p>Raw: Plastic, PET, Bottle, HDPE.<br/><b>Action:</b> Servo 3 (PCA9685 CH 2 — Inverted).</p></div>
+            <div class="route-card"><small>BIN 02 · +15 POINTS</small><strong>◇ Glass</strong><p>Raw: Glass, Jar, Glass Bottle.<br/><b>Action:</b> Servo 2 (PCA9685 CH 1).</p></div>
+            <div class="route-card"><small>BIN 03 · +8 POINTS</small><strong>▤ Paper</strong><p>Raw: Paper, Cardboard, Carton.<br/><b>Action:</b> Servo 1 (PCA9685 CH 0). Organic/Low Conf → UNCERTAIN.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 3: RASPBERRY PI 4 HARDWARE, LIVE SENSOR GRAPHS & MANUAL LAB
+         ====================================================================== -->
+    <div id="page-hardware" class="page-section">
+      <section class="section-wrap section-block" style="padding-top:36px;border-top:0;">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RASPBERRY PI 4 / IOT TELEMETRY &amp; MANUAL LAB</div><h2>Hardware control &amp;<br/><em>10-state simulation lab.</em></h2><p>Real sensors vs simulated data are strictly separated and badged. Control conveyor PWM speed (0–100%), test all 3 PCA9685 servos, adjust bin full distance thresholds, and test all 10 Edge-AI operational states.</p></div><div class="heading-side-note"><span>03</span><small>HARDWARE<br/>&amp; LAB</small></div></div>
+
+        <div class="mode-banner" id="hw-mode-banner">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="mode-badge" id="hw-mode-badge">REAL HARDWARE MODE</span>
+            <span class="mode-badge" id="hw-ai-state-badge">SENSOR AI: IDLE_STANDBY (99%)</span>
+            <span class="telemetry-time" id="telemetry-time">WAITING FOR PI...</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="button button-outline button-small" onclick="EcoUI.refreshState()">↻ Refresh</button>
+            <button class="button button-danger button-small" onclick="EcoUI.sendCmd('system_stop')">🛑 EMERGENCY STOP</button>
+          </div>
+        </div>
+
+        <!-- 4 Ultrasonic Bin Sensors (2 Real + 2 Explicitly Simulated) + IR + Inductive -->
+        <div class="sensor-grid">
+          <article class="sensor-card"><div class="sensor-card-top"><span class="sensor-icon icon-distance">⌁</span><span class="sensor-state" id="us1-state">—</span></div><small>US1 · BIN 01 PLASTIC <span class="live-tag" id="us1-tag">REAL GPIO5/6</span></small><strong id="us1-reading">— <i>cm</i></strong><div class="fill-track"><i id="bin1-fill-bar"></i></div><span id="bin1-fill-label">Waiting...</span></article>
+          <article class="sensor-card"><div class="sensor-card-top"><span class="sensor-icon icon-distance">⌁</span><span class="sensor-state" id="us2-state">—</span></div><small>US2 · BIN 02 GLASS <span class="live-tag" id="us2-tag">REAL GPIO13/16</span></small><strong id="us2-reading">— <i>cm</i></strong><div class="fill-track"><i id="bin2-fill-bar"></i></div><span id="bin2-fill-label">Waiting...</span></article>
+          <article class="sensor-card"><div class="sensor-card-top"><span class="sensor-icon icon-distance">⌁</span><span class="sensor-state" id="us3-state">SIMULATED</span></div><small>US3 · BIN 03 PAPER <span class="sim-tag">SIMULATED DATA</span></small><strong id="us3-reading">— <i>cm</i></strong><div class="fill-track"><i id="bin3-fill-bar"></i></div><span id="bin3-fill-label">Simulated to save Pi power</span></article>
+          <article class="sensor-card"><div class="sensor-card-top"><span class="sensor-icon icon-distance">⌁</span><span class="sensor-state" id="us4-state">SIMULATED</span></div><small>US4 · BIN 04 METAL <span class="sim-tag">SIMULATED DATA</span></small><strong id="us4-reading">— <i>cm</i></strong><div class="fill-track"><i id="bin4-fill-bar"></i></div><span id="bin4-fill-label">Simulated to save Pi power</span></article>
+        </div>
+
+        <div class="grid-2">
+          <article class="sensor-card" style="min-height:110px;"><div class="sensor-card-top"><span class="sensor-icon icon-ir">◉</span><span class="sensor-state" id="ir-state">—</span></div><small>IR OBJECT PRESENCE SENSOR (BCM GPIO23 / PIN 16)</small><strong id="ir-reading">—</strong><span>Triggers conveyor &amp; inspection cycle</span></article>
+          <article class="sensor-card" style="min-height:110px;"><div class="sensor-card-top"><span class="sensor-icon icon-metal">⬡</span><span class="sensor-state" id="inductive-state">—</span></div><small>INDUCTIVE METAL SENSOR (4MM RANGE + VISION FUSION)</small><strong id="inductive-reading">—</strong><span id="inductive-sub">Cross-verified with Hybrid Vision for Metal pass-through</span></article>
+        </div>
+
+        <!-- LIVE REAL-TIME SENSOR GRAPHS -->
+        <div class="grid-2">
+          <div class="eco-card">
+            <span class="panel-overline">LIVE TELEMETRY STREAM</span>
+            <h3>4-Bin Ultrasonic Distance Graph (cm)</h3>
+            <p class="sub">Solid: Real US1 (Mint) &amp; US2 (Cyan) · Dashed: Simulated US3 (Violet) &amp; US4 (Orange) · Red Line: Full Threshold</p>
+            <div class="live-graph-wrap"><canvas id="live-us-chart"></canvas></div>
+          </div>
+          <div class="eco-card">
+            <span class="panel-overline">DIGITAL &amp; ACTUATOR TIMELINE</span>
+            <h3>IR Presence, Metal Inductive &amp; Motor PWM Graph</h3>
+            <p class="sub">Real-time state pulses for IR (GPIO23), Metal detection, and L298N conveyor duty cycle (0–100%).</p>
+            <div class="live-graph-wrap"><canvas id="live-digital-chart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- DC MOTOR + 3 SERVO GATES + LCD -->
+        <div class="actuator-grid">
+          <article class="actuator-panel motor-panel">
+            <div class="actuator-panel-head"><div><span class="panel-overline">L298N · IN1=17 · IN2=27 · ENA=18</span><h3>DC Gear Motor (Conveyor)</h3></div><span class="sensor-state" id="motor-state">STOPPED</span></div>
+            <div class="motor-visual"><div class="motor-core">M</div><div class="motor-rings"></div><div class="motor-speed-line"><i id="motor-speed-line"></i></div></div>
+            <div class="motor-data"><div><small>STATE</small><b id="motor-run-state">STOPPED</b></div><div><small>PWM SPEED</small><b id="motor-speed">0%</b></div><div><small>DRIVER</small><b>L298N</b></div></div>
+            <div class="motor-control">
+              <label for="motor-speed-control">CONVEYOR SPEED (0–100%) <b id="motor-speed-value">55%</b></label>
+              <input id="motor-speed-control" type="range" min="10" max="100" value="55" oninput="document.getElementById('motor-speed-value').textContent=this.value+'%'" />
+              <div class="button-row">
+                <button class="button button-primary button-small" onclick="EcoUI.sendCmd('motor_start', Number(document.getElementById('motor-speed-control').value))">▶ Start / Set Speed</button>
+                <button class="button button-outline button-small" onclick="EcoUI.sendCmd('motor_pause')">⏸ Pause</button>
+                <button class="button button-danger button-small" onclick="EcoUI.sendCmd('motor_stop')">⏹ Stop</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="actuator-panel servo-panel">
+            <div class="actuator-panel-head"><div><span class="panel-overline">PCA9685 I2C 0x40 · 3 CHANNELS</span><h3>Servo Gate &amp; Route Control</h3></div><span class="sensor-state" id="servo-driver-state">PCA9685</span></div>
+            <p class="actuator-subtitle">Home = 90°. Servo 3 (Plastic) is inverted in software. Quick-test individual gates or full material routes:</p>
+            <div class="servo-list">
+              <div class="servo-row"><div class="servo-title"><span>SERVO 01 · PAPER (CH 0)</span><b id="servo1-angle">90°</b></div><input type="range" min="0" max="180" step="5" value="90" id="servo1-slider" oninput="document.getElementById('servo1-angle').textContent=this.value+'°'"/><div class="servo-foot"><span>CH 0 / PCA9685</span><button onclick="EcoUI.sendCmd('servo_1_home')">Home 90°</button><button onclick="EcoUI.sendCmd('servo_1_set', Number(document.getElementById('servo1-slider').value))">Apply</button></div></div>
+              <div class="servo-row"><div class="servo-title"><span>SERVO 02 · GLASS (CH 1)</span><b id="servo2-angle">90°</b></div><input type="range" min="0" max="180" step="5" value="90" id="servo2-slider" oninput="document.getElementById('servo2-angle').textContent=this.value+'°'"/><div class="servo-foot"><span>CH 1 / PCA9685</span><button onclick="EcoUI.sendCmd('servo_2_home')">Home 90°</button><button onclick="EcoUI.sendCmd('servo_2_set', Number(document.getElementById('servo2-slider').value))">Apply</button></div></div>
+              <div class="servo-row"><div class="servo-title"><span>SERVO 03 · PLASTIC (CH 2 · INVERTED)</span><b id="servo3-angle">90°</b></div><input type="range" min="0" max="180" step="5" value="90" id="servo3-slider" oninput="document.getElementById('servo3-angle').textContent=this.value+'°'"/><div class="servo-foot"><span>CH 2 / INVERTED</span><button onclick="EcoUI.sendCmd('servo_3_home')">Home 90°</button><button onclick="EcoUI.sendCmd('servo_3_set', Number(document.getElementById('servo3-slider').value))">Apply</button></div></div>
+            </div>
+            <div class="button-row servo-global">
+              <button class="button button-outline button-small" onclick="EcoUI.sendCmd('sort_route', 'Plastic')">Test Plastic (S3)</button>
+              <button class="button button-outline button-small" onclick="EcoUI.sendCmd('sort_route', 'Glass')">Test Glass (S2)</button>
+              <button class="button button-outline button-small" onclick="EcoUI.sendCmd('sort_route', 'Paper')">Test Paper (S1)</button>
+              <button class="button button-outline button-small" onclick="EcoUI.sendCmd('sort_route', 'Metal')">Test Metal (Pass)</button>
+              <button class="button button-quiet button-small" onclick="EcoUI.sendCmd('sorter_home')">Home All</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="lcd-panel" style="margin-top:13px;"><div class="lcd-icon">▤</div><div><span class="panel-overline">I2C DISPLAY / 16 × 2</span><h3>LCD Status Monitor</h3><p id="lcd-status">Scanning I2C bus...</p></div><div class="lcd-screen"><span id="lcd-line1">ECO CLASSIFY AI</span><span id="lcd-line2">SYSTEM STANDBY</span></div></div>
+
+        <!-- MANUAL SENSOR LAB & 10-STATE AI SIMULATION -->
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="eco-card">
+            <span class="panel-overline">MANUAL SENSOR LAB &amp; SAFETY LOCKS</span>
+            <h3>Sensor Overrides &amp; Bin Threshold Calibration</h3>
+            <p class="sub">Adjust bin-full alert distance (default 15 cm) or inject simulated sensor values safely without touching real hardware calibration.</p>
+
+            <label class="switch-row"><span>⚡ Arm Physical Hardware Outputs (Motor + PCA9685)</span><input type="checkbox" id="chk-hw-arm" onchange="EcoUI.applyLab({hardware_outputs_enabled:this.checked})" /></label>
+            <label class="switch-row"><span>🤖 Enable Auto-Sort on Verified Vision (&ge; 0.75)</span><input type="checkbox" id="chk-auto-sort" onchange="EcoUI.applyLab({auto_sort_enabled:this.checked})" /></label>
+            <label class="switch-row"><span>🧪 Simulation Mode (Flagged SIMULATED DATA)</span><input type="checkbox" id="chk-sim-mode" onchange="EcoUI.applyLab({simulation_mode:this.checked})" /></label>
+            <label class="switch-row"><span>🔄 Invert Servo 3 Direction (Mechanical Calibration)</span><input type="checkbox" id="chk-s3-inv" checked onchange="EcoUI.applyLab({servo_3_inverted:this.checked})" /></label>
+
+            <div class="field-group"><label><span>Bin Full Alert Threshold (cm)</span><b id="lbl-bin-thr">15 cm</b></label><input type="range" id="rng-bin-thr" min="5" max="30" step="1" value="15" oninput="document.getElementById('lbl-bin-thr').textContent=this.value+' cm'" /></div>
+            <div class="grid-2" style="margin-top:6px;">
+              <div class="field-group"><label><span>Override US1 Plastic (cm)</span><b id="lbl-ov-us1">30</b></label><input type="range" id="rng-ov-us1" min="4" max="42" value="30" oninput="document.getElementById('lbl-ov-us1').textContent=this.value+' cm'" /></div>
+              <div class="field-group"><label><span>Override US2 Glass (cm)</span><b id="lbl-ov-us2">30</b></label><input type="range" id="rng-ov-us2" min="4" max="42" value="30" oninput="document.getElementById('lbl-ov-us2').textContent=this.value+' cm'" /></div>
+              <div class="field-group"><label><span>Override US3 Paper (cm)</span><b id="lbl-ov-us3">30</b></label><input type="range" id="rng-ov-us3" min="4" max="42" value="30" oninput="document.getElementById('lbl-ov-us3').textContent=this.value+' cm'" /></div>
+              <div class="field-group"><label><span>Override US4 Metal (cm)</span><b id="lbl-ov-us4">30</b></label><input type="range" id="rng-ov-us4" min="4" max="42" value="30" oninput="document.getElementById('lbl-ov-us4').textContent=this.value+' cm'" /></div>
+            </div>
+            <div class="button-row" style="margin-top:8px;">
+              <button class="button button-primary button-small" onclick="EcoUI.submitLabOverrides()">🧪 Inject Manual Lab Readings</button>
+              <button class="button button-outline button-small" onclick="EcoUI.applyLab({clear_overrides:true, simulation_mode:false})">↺ Return to Real Sensors</button>
+            </div>
+          </div>
+
+          <div class="eco-card">
+            <span class="panel-overline">10-STATE EDGE-AI SCENARIO SIMULATOR</span>
+            <h3>Trigger Any Operational State Live</h3>
+            <p class="sub">Click any state to simulate sensors, run the 300k Fast-Forest classifier, actuate the matching servo route, and test bin-full alerts + Telegram + Gemini Live speech.</p>
+            <div class="scenario-grid" id="scenario-grid">
+              <button class="scenario-btn" data-sid="0" onclick="EcoUI.triggerSim(0)"><small>STATE 0</small><strong>Idle Standby</strong></button>
+              <button class="scenario-btn" data-sid="1" onclick="EcoUI.triggerSim(1)"><small>STATE 1</small><strong>Sort Plastic (S3)</strong></button>
+              <button class="scenario-btn" data-sid="2" onclick="EcoUI.triggerSim(2)"><small>STATE 2</small><strong>Sort Glass (S2)</strong></button>
+              <button class="scenario-btn" data-sid="3" onclick="EcoUI.triggerSim(3)"><small>STATE 3</small><strong>Sort Paper (S1)</strong></button>
+              <button class="scenario-btn" data-sid="4" onclick="EcoUI.triggerSim(4)"><small>STATE 4</small><strong>Metal Pass-Thru</strong></button>
+              <button class="scenario-btn alert-btn" data-sid="5" onclick="EcoUI.triggerSim(5)"><small>STATE 5</small><strong>Bin 1 Plastic FULL</strong></button>
+              <button class="scenario-btn alert-btn" data-sid="6" onclick="EcoUI.triggerSim(6)"><small>STATE 6</small><strong>Bin 2 Glass FULL</strong></button>
+              <button class="scenario-btn alert-btn" data-sid="7" onclick="EcoUI.triggerSim(7)"><small>STATE 7</small><strong>Bin 3 Paper FULL</strong></button>
+              <button class="scenario-btn alert-btn" data-sid="8" onclick="EcoUI.triggerSim(8)"><small>STATE 8</small><strong>Bin 4 Metal FULL</strong></button>
+              <button class="scenario-btn alert-btn" data-sid="9" onclick="EcoUI.triggerSim(9)"><small>STATE 9</small><strong>Uncertain / Hold</strong></button>
+            </div>
+            <div style="margin-top:14px;padding:12px;border-radius:8px;border:1px solid var(--border);background:rgba(5,16,24,.75);">
+              <small style="font:8px var(--mono);color:var(--cyan);letter-spacing:.1em;">LIVE FAST-FOREST PREDICTION</small>
+              <div style="font:600 15px var(--display);margin:4px 0;" id="lab-ai-pred">IDLE_STANDBY (99.0%)</div>
+              <div style="font-size:11px;color:var(--muted);" id="lab-ai-advice">System standing by.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 4: DUAL AI ANALYTICS (PART A: 300K SENSOR AI | PART B: COLAB VISION)
+         ====================================================================== -->
+    <div id="page-analytics" class="page-section">
+      <section class="section-wrap section-block" style="padding-top:36px;border-top:0;">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DUAL AI EVALUATION &amp; CONFUSION MATRICES</div><h2>Sensor Edge-AI &amp;<br/><em>Vision Model Analytics.</em></h2><p>Cleanly split into Part A (300,000-row 10-State Sensor &amp; Sorting Random Forest trained &amp; compiled to Fast-Forest) and Part B (Colab GPU Vision Model Slot + 2026 baseline charts).</p></div><div class="heading-side-note"><span>04</span><small>AI<br/>MATRICES</small></div></div>
+
+        <!-- PART A: 300,000-ROW SENSOR & SORTING AI -->
+        <div class="eco-card">
+          <div class="panel-head">
+            <div><span class="panel-overline">PART A — EDGE SENSOR &amp; SORTING DECISION AI (300,000 ROWS · 10 STATES)</span><h3>Random Forest → Native Fast-Forest Metrics &amp; Confusion Matrix</h3></div>
+            <a class="button button-outline button-small" href="./reports/sensors/confusion_matrix_sensors.csv" download>⬇ Sensor CM CSV</a>
+          </div>
+          <div class="headline-metrics" style="margin-top:10px;">
+            <article class="headline-card"><div class="headline-top"><span>TEST ACCURACY</span><span class="metric-symbol">✳</span></div><strong id="ai-s-acc">--%</strong><div class="headline-foot"><b id="ai-s-rows">300,000 rows</b><span>80/20 stratified</span></div></article>
+            <article class="headline-card"><div class="headline-top"><span>MACRO F1 / ROC-AUC</span><span class="metric-symbol">◎</span></div><strong id="ai-s-f1">--</strong><div class="headline-foot"><b id="ai-s-auc">AUC --</b><span>10 operational states</span></div></article>
+            <article class="headline-card"><div class="headline-top"><span>BINARY ALERT ACC</span><span class="metric-symbol">⚡</span></div><strong id="ai-s-bin">--%</strong><div class="headline-foot"><b id="ai-s-brier">Brier --</b><span>Bin-Full / Hold detection</span></div></article>
+            <article class="headline-card"><div class="headline-top"><span>EDGE LATENCY</span><span class="metric-symbol">◷</span></div><strong id="ai-s-lat">-- ms</strong><div class="headline-foot"><b id="ai-s-sk">Sklearn -- ms</b><span>Compiled Fast-Forest</span></div></article>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="field-group">
+              <label><span>Interactive Confidence Threshold Explorer</span><b id="thr-summary">Threshold 0.75 → Accuracy --% | Coverage --%</b></label>
+              <input type="range" id="thr-slider" min="0" max="9" step="1" value="5" oninput="EcoUI.updateThresholdView()" />
+            </div>
+          </div>
+
+          <h4 style="font:600 13px var(--display);margin:14px 0 6px;color:var(--cyan);">Interactive 10×10 Sensor &amp; Sorting Confusion Matrix (60,000 Held-Out Test Rows)</h4>
+          <div class="cm-table-wrap" id="cm-sensors-box">Loading matrix...</div>
+
+          <h4 style="font:600 13px var(--display);margin:18px 0 6px;color:var(--mint);">9 Publication-Grade High-DPI Sensor AI Charts (Click Any Chart to Zoom)</h4>
+          <div class="charts-gallery" id="sensor-charts-gallery"></div>
+        </div>
+
+        <!-- PART B: VISION MODEL (COLAB GPU YOLO SLOT + 2026 BASELINE) -->
+        <div class="eco-card" style="margin-top:18px;">
+          <div class="panel-head">
+            <div><span class="panel-overline">PART B — COMPUTER VISION MODEL (GOOGLE COLAB GPU YOLO SLOT)</span><h3 id="vision-slot-title">Colab YOLO Evaluation &amp; 2026 Poster Baseline</h3></div>
+            <span class="mode-badge sim" id="vision-slot-badge">SLOT READY FOR COLAB DROP</span>
+          </div>
+          <p class="sub" id="vision-slot-note">Drop <code>confusion_matrix_vision.csv</code>, <code>vision_metrics.json</code>, Excel sheets, and PNG charts from <code>Eco_Classify_Colab_GPU_Server.ipynb</code> into <code>reports/vision/</code> — this section automatically renders them here!</p>
+
+          <div id="cm-vision-box" class="cm-table-wrap" style="display:none;"></div>
+          <div id="vision-files-list" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;"></div>
+          <div class="charts-gallery" id="vision-charts-gallery"></div>
+
+          <h4 style="font:600 13px var(--display);margin:20px 0 10px;color:var(--cyan);">Documented 2026 Baseline Experimental Charts (Separate from Live Telemetry)</h4>
+          <div class="chart-grid">
+            <article class="chart-panel"><div class="chart-panel-head"><div><span class="panel-overline">AI MODEL / 30 TESTED ITEMS</span><h3>Classification Outcomes</h3></div><span class="chart-chip">86.67%</span></div><div class="chart-flex"><div class="donut-wrap"><canvas id="ai-chart" width="210" height="210"></canvas><div class="donut-center"><strong>26/30</strong><span>CORRECT</span></div></div><div class="chart-legend"><div><i class="legend-dot dot-mint"></i><span>Correct</span><b>26</b></div><div><i class="legend-dot dot-red"></i><span>Incorrect</span><b>4</b></div><div class="formula-note"><strong>Formula</strong><code>26 ÷ 30 × 100 = 86.67%</code></div></div></div></article>
+            <article class="chart-panel"><div class="chart-panel-head"><div><span class="panel-overline">FIVE-TRIAL AVERAGE</span><h3>AI Response Time vs 1.0s Target</h3></div><span class="chart-chip">AVG 1.48 s</span></div><div class="bar-chart-wrap"><canvas id="response-chart" width="520" height="220"></canvas></div></article>
+            <article class="chart-panel"><div class="chart-panel-head"><div><span class="panel-overline">15 MECHANICAL TESTS</span><h3>Automatic Sorting Performance</h3></div><span class="chart-chip">93.33%</span></div><div class="chart-flex compact-flex"><div class="donut-wrap small-donut"><canvas id="sorting-chart" width="180" height="180"></canvas><div class="donut-center"><strong>14/15</strong><span>SUCCESS</span></div></div><div class="chart-legend"><div><i class="legend-dot dot-mint"></i><span>Sorted</span><b>14</b></div><div><i class="legend-dot dot-red"></i><span>Incorrect</span><b>1</b></div></div></div></article>
+            <article class="chart-panel"><div class="chart-panel-head"><div><span class="panel-overline">30 IOT RECORDS</span><h3>Cloud Transmission</h3></div><span class="chart-chip">96.67%</span></div><div class="chart-flex compact-flex"><div class="donut-wrap small-donut"><canvas id="iot-chart" width="180" height="180"></canvas><div class="donut-center"><strong>29/30</strong><span>UPLOADED</span></div></div><div class="chart-legend"><div><i class="legend-dot dot-cyan"></i><span>Uploaded</span><b>29</b></div><div><i class="legend-dot dot-red"></i><span>Failed</span><b>1</b></div></div></div></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 5: RECYCLING LEADERBOARD, POINTS, EXCEL/PDF EXPORTS & SQLITE LOGS
+         ====================================================================== -->
+    <div id="page-leaderboard" class="page-section">
+      <section class="section-wrap section-block" style="padding-top:36px;border-top:0;">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> GAMIFIED CIRCULAR ECONOMY &amp; EXPORT CENTER</div><h2>Leaderboard, points &amp;<br/><em>clean datasets.</em></h2><p>High-value materials like Metal earn higher rewards. Track recyclers in real time, welcome new participants via Gemini Live, and download full Excel &amp; PDF reports.</p></div><div class="heading-side-note"><span>05</span><small>POINTS<br/>&amp; LOGS</small></div></div>
+
+        <div class="points-strip">
+          <div class="pt-pill"><div><span>⬡ METAL (HIGH VALUE)</span><br/><small style="color:var(--muted);">Pass-through Bin 04</small></div><strong>+25 pts</strong></div>
+          <div class="pt-pill"><div><span>◇ GLASS</span><br/><small style="color:var(--muted);">Servo 2 · Bin 02</small></div><strong>+15 pts</strong></div>
+          <div class="pt-pill"><div><span>♻ PLASTIC</span><br/><small style="color:var(--muted);">Servo 3 · Bin 01</small></div><strong>+10 pts</strong></div>
+          <div class="pt-pill"><div><span>▤ PAPER / CARDBOARD</span><br/><small style="color:var(--muted);">Servo 1 · Bin 03</small></div><strong>+8 pts</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="eco-card">
+            <span class="panel-overline">REGISTER OR SWITCH ACTIVE RECYCLER</span>
+            <h3>Welcome New Recycler</h3>
+            <p class="sub">Enter a participant's name — Gemini Live welcomes them and credits all upcoming sorted items to their leaderboard score.</p>
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <input id="lb-user-input" class="eco-input" placeholder="Enter recycler name (e.g., Jana, Haneen, Ahmed...)" />
+              <button class="button button-primary button-small" onclick="EcoUI.setActiveUser('lb-user-input')">Activate &amp; Welcome</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>RANK</th><th>RECYCLER</th><th>BADGE</th><th>POINTS</th><th>ITEMS</th><th>M/G/Pl/Pa</th></tr></thead>
+                <tbody id="leaderboard-table"><tr><td colspan="6" class="empty-row">Loading leaderboard...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="eco-card">
+            <span class="panel-overline">RECENT REWARD TRANSACTIONS &amp; EXPORTS</span>
+            <h3>One-Click Report Exports</h3>
+            <p class="sub">Download live detections, 4-bin telemetry, leaderboard rankings, and system events in 5-sheet Excel (.xlsx) or Executive PDF.</p>
+            <div class="button-row" style="margin-bottom:14px;">
+              <button class="button button-primary" onclick="EcoUI.downloadReport('excel')">⬇ Download Excel (.xlsx)</button>
+              <button class="button button-outline" onclick="EcoUI.downloadReport('pdf')">⬇ Download PDF Report</button>
+              <button class="button button-outline" onclick="EcoUI.sendTelegramReport('pdf')">✈ Send PDF to Telegram</button>
+            </div>
+            <div class="table-scroll" style="max-height:240px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>TIME</th><th>USER</th><th>MATERIAL</th><th>POINTS</th></tr></thead>
+                <tbody id="tx-table"><tr><td colspan="4" class="empty-row">No point transactions yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="records-table-panel" style="margin-top:16px;">
+          <div class="table-panel-head">
+            <div><span class="panel-overline">PERSISTENT LOCAL SQLITE EVENT LOGS</span><h3>Recent System Activity</h3></div>
+            <div class="table-actions">
+              <select id="event-filter" class="eco-select" style="width:170px;padding:6px 9px;" onchange="EcoUI.refreshEvents()">
+                <option value="">All Events</option>
+                <option value="detection_completed">Detections</option>
+                <option value="hardware_command">Hardware Commands</option>
+                <option value="bin_full_alert">Bin Full Alerts</option>
+                <option value="telegram_points">Telegram Alerts</option>
+              </select>
+              <span class="chart-chip" id="record-count">0 RECORDS</span>
+              <button class="button button-quiet button-small" onclick="EcoUI.refreshEvents()">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>TIME</th><th>EVENT</th><th>CATEGORY / DEVICE</th><th>CONFIDENCE</th><th>RESPONSE</th><th>RESULT</th></tr></thead>
+              <tbody id="events-table"><tr><td colspan="6" class="empty-row">No live records yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 6: CLOUD, GOOGLE COLAB GPU, GEMINI API & TELEGRAM SETTINGS
+         ====================================================================== -->
+    <div id="page-settings" class="page-section">
+      <section class="section-wrap section-block" style="padding-top:36px;border-top:0;">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CLOUD GPU, API KEYS &amp; BOT INTEGRATIONS</div><h2>Colab GPU, Gemini &amp;<br/><em>Telegram setup.</em></h2><p>All secrets are saved locally on your Raspberry Pi in <code>data/runtime_config.json</code> (git-ignored) and never exposed in frontend code.</p></div><div class="heading-side-note"><span>06</span><small>CLOUD<br/>SETUP</small></div></div>
+
+        <div class="grid-2">
+          <div class="eco-card">
+            <span class="panel-overline">GOOGLE COLAB CLOUD GPU YOLO SERVER</span>
+            <h3>Connect Colab YOLO Endpoint</h3>
+            <p class="sub">Run <code>Eco_Classify_Colab_GPU_Server.ipynb</code> on Google Colab (T4 GPU), copy the public <code>trycloudflare.com</code> URL, and paste it here for ultra-fast cloud YOLO inference.</p>
+            <div class="field-group"><label><span>Colab Public HTTPS URL</span><b id="set-colab-st">Not Set</b></label><input id="in-colab-url" class="eco-input" placeholder="https://xxxx.trycloudflare.com" /></div>
+            <div class="button-row">
+              <button class="button button-primary button-small" onclick="EcoUI.saveColabUrl()">💾 Save Colab URL</button>
+              <button class="button button-outline button-small" onclick="EcoUI.pingColab()">📡 Ping Colab Health</button>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+
+            <span class="panel-overline">GEMINI VISION + GEMINI 3.8 LIVE VOICE</span>
+            <h3>Gemini API Key &amp; Confidence Thresholds</h3>
+            <div class="field-group"><label><span>Gemini API Key</span><b id="set-gem-st">—</b></label><input id="in-gem-key" type="password" class="eco-input" placeholder="AIza... (saved locally on Pi)" /></div>
+            <div class="grid-2" style="margin-top:4px;">
+              <div class="field-group"><label><span>AI Detection Conf</span><b id="lbl-ai-c">0.35</b></label><input type="range" id="rng-ai-c" min="0.15" max="0.80" step="0.05" value="0.35" oninput="document.getElementById('lbl-ai-c').textContent=this.value" /></div>
+              <div class="field-group"><label><span>Sort Min Conf</span><b id="lbl-sort-c">0.75</b></label><input type="range" id="rng-sort-c" min="0.50" max="0.95" step="0.05" value="0.75" oninput="document.getElementById('lbl-sort-c').textContent=this.value" /></div>
+            </div>
+            <button class="button button-primary button-small" onclick="EcoUI.saveGeminiSettings()">💾 Save Gemini &amp; Thresholds</button>
+          </div>
+
+          <div class="eco-card">
+            <span class="panel-overline">TELEGRAM OPERATOR &amp; POINTS BOT</span>
+            <h3>Telegram Alerts &amp; Report Dispatch</h3>
+            <p class="sub">Receive instant notifications when items are sorted, points are awarded, or any bin crosses the full threshold.</p>
+            <div class="field-group"><label><span>BotFather Token</span><b id="set-tg-st">—</b></label><input id="in-tg-tok" type="password" class="eco-input" placeholder="123456:ABC-DEF..." /></div>
+            <div class="field-group"><label><span>Telegram Chat ID</span></label><input id="in-tg-cid" class="eco-input" placeholder="e.g. 123456789" /></div>
+            <label class="switch-row"><span>Notify on every sorted item &amp; recycling point</span><input type="checkbox" id="chk-tg-all" checked /></label>
+            <div class="button-row">
+              <button class="button button-primary button-small" onclick="EcoUI.saveTelegram()">💾 Save Telegram</button>
+              <button class="button button-outline button-small" onclick="EcoUI.testTelegram()">✈ Send Test</button>
+              <button class="button button-outline button-small" onclick="EcoUI.sendTelegramReport('excel')">📊 Send Excel</button>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+
+            <span class="panel-overline">OPTIONAL CODECRAFT VISION FALLBACK</span>
+            <h3>Secondary VLM Fallback</h3>
+            <div class="field-group"><label><span>CodeCraft API Key</span></label><input id="in-cc-key" type="password" class="eco-input" placeholder="Optional fallback key" /></div>
+            <div class="field-group"><label><span>CodeCraft Vision Model ID</span></label><input id="in-cc-mod" class="eco-input" placeholder="e.g. gpt-4o-mini or gemini-2.5-flash" /></div>
+            <button class="button button-outline button-small" onclick="EcoUI.saveCodecraft()">💾 Save CodeCraft Fallback</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FLOATING PERSISTENT BOTTOM DOCK: GEMINI LIVE ASSISTANT + MINI CAMERA PIP
+       ======================================================================== -->
+  <div class="floating-dock">
+    <div class="dock-widget chat-dock collapsed" id="chat-dock">
+      <div class="dock-header" onclick="EcoUI.toggleChatDock()">
+        <div class="dock-header-left">
+          <span class="pulse-dot"></span>
+          <span>Eco Classify AI Coach (Gemini 3.8 Live)</span>
+          <small id="voice-status-tag">STANDBY</small>
+        </div>
+        <div class="dock-actions" onclick="event.stopPropagation()">
+          <button class="mini-btn" id="btn-v-lang" onclick="EcoUI.toggleVoiceLang()">EN / عربي</button>
+          <button class="mini-btn" id="btn-v-live" onclick="EcoUI.voiceAction('wake')">🎙 Live</button>
+          <button class="mini-btn" id="btn-v-sleep" onclick="EcoUI.voiceAction('standby')">💤 Standby</button>
+          <button class="mini-btn" onclick="EcoUI.toggleChatDock()">▲</button>
+        </div>
+      </div>
+      <div class="chat-body">
+        <div class="chat-chips">
+          <span class="chat-chip" onclick="EcoUI.quickChat('Explain the Eco Classify AI project stages and metrics')">🎓 Explain Project</span>
+          <span class="chat-chip" onclick="EcoUI.quickChat('Check all 4 bin fill levels and sensor states')">🗑 Bin Status</span>
+          <span class="chat-chip" onclick="EcoUI.quickChat('Stop conveyor and enter power saving mode')">⚡ Power Save</span>
+          <span class="chat-chip" onclick="EcoUI.quickChat('Who is leading the recycling leaderboard?')">🏆 Leaderboard</span>
+        </div>
+        <div class="chat-feed" id="chat-feed">
+          <div class="chat-msg assistant">Eco Classify AI Assistant ready! Ask me to start/stop the conveyor, adjust speed, check bins, explain any stage to judges, or welcome a new recycler.</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chat-input" placeholder="Ask Eco Classify AI in Arabic or English..." onkeydown="if(event.key==='Enter')EcoUI.sendChat()" />
+          <button class="button button-primary button-small" onclick="EcoUI.sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock-widget pip-dock" id="pip-dock">
+      <div class="dock-header" onclick="document.getElementById('pip-dock').classList.toggle('collapsed')">
+        <div class="dock-header-left"><span>📷 Live Cam PIP</span><small id="pip-src-tag">STANDBY</small></div>
+        <button class="mini-btn" onclick="event.stopPropagation();EcoUI.openPage('vision')">Open</button>
+      </div>
+      <div class="pip-body" id="pip-body">
+        <img id="pip-img" alt="PIP Pi Stream" />
+        <video id="pip-vid" autoplay muted playsinline></video>
+        <div class="pip-placeholder" id="pip-placeholder">Camera standby — open AI Vision to connect Pi or Mobile Cam.</div>
+      </div>
+      <div class="pip-foot">
+        <span id="pip-last-det">Last: None</span>
+        <button class="mini-btn" onclick="EcoUI.analyzeCurrentFrame('classify')">Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom Lightbox for High-DPI AI Charts -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+    <img id="lightbox-img" alt="Zoomed Chart" />
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="capture-canvas" hidden></canvas>
+
+  <script src="./web/js/charts.js"></script>
+  <script src="./web/js/app.js"></script>
+</body>
+</html>
