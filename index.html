@@ -198,10 +198,18 @@
             <div class="camera-controls">
               <div class="camera-buttons">
                 <button class="button button-primary" id="analyze-frame" onclick="EcoUI.analyzeCurrentFrame('classify')">🔍 Analyze &amp; Classify <span>↗</span></button>
+                <button class="button button-outline" id="btn-auto-live" onclick="EcoUI.toggleAutoLive()">🟢 Auto Live: OFF</button>
                 <button class="button button-outline" onclick="EcoUI.analyzeCurrentFrame('belt_check')">⚡ Check Belt Empty (Power Save)</button>
                 <button class="button button-quiet" onclick="EcoUI.stopCameras()">Disconnect</button>
               </div>
               <span class="source-label" id="camera-source-label">SOURCE: STANDBY</span>
+              <div style="width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(6,20,31,.72);">
+                <span style="font:9px var(--mono);color:var(--cyan);">⚙ GEAR MOTOR (0–100%): <b id="vis-motor-val" style="color:var(--mint);">60%</b></span>
+                <input id="vis-motor-slider" type="range" min="0" max="100" value="60" style="flex:1;min-width:120px;margin:0;" oninput="document.getElementById('vis-motor-val').textContent=this.value+'%';document.getElementById('motor-speed-control').value=this.value;document.getElementById('motor-speed-value').textContent=this.value+'%';" onchange="EcoUI.sendCmd('motor_start', Number(this.value))" />
+                <button class="mini-btn active" onclick="EcoUI.sendCmd('motor_start', Number(document.getElementById('vis-motor-slider').value))">▶ Run</button>
+                <button class="mini-btn" onclick="EcoUI.sendCmd('motor_stop')">⏹ Stop</button>
+                <span id="auto-live-lock-badge" style="font:8px var(--mono);color:var(--muted);">LOCK: READY</span>
+              </div>
             </div>
           </article>
 
@@ -310,8 +318,8 @@
             <div class="motor-visual"><div class="motor-core">M</div><div class="motor-rings"></div><div class="motor-speed-line"><i id="motor-speed-line"></i></div></div>
             <div class="motor-data"><div><small>STATE</small><b id="motor-run-state">STOPPED</b></div><div><small>PWM SPEED</small><b id="motor-speed">0%</b></div><div><small>DRIVER</small><b>L298N</b></div></div>
             <div class="motor-control">
-              <label for="motor-speed-control">CONVEYOR SPEED (0–100%) <b id="motor-speed-value">55%</b></label>
-              <input id="motor-speed-control" type="range" min="10" max="100" value="55" oninput="document.getElementById('motor-speed-value').textContent=this.value+'%'" />
+              <label for="motor-speed-control">CONVEYOR GEAR MOTOR SPEED (0–100%) <b id="motor-speed-value">60%</b></label>
+              <input id="motor-speed-control" type="range" min="0" max="100" value="60" oninput="document.getElementById('motor-speed-value').textContent=this.value+'%'" />
               <div class="button-row">
                 <button class="button button-primary button-small" onclick="EcoUI.sendCmd('motor_start', Number(document.getElementById('motor-speed-control').value))">▶ Start / Set Speed</button>
                 <button class="button button-outline button-small" onclick="EcoUI.sendCmd('motor_pause')">⏸ Pause</button>

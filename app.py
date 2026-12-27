@@ -71,12 +71,18 @@ class EcoPlatformContext:
         self.telegram = TelegramBot()
         self.voice = EcoVoiceAssistant(self)
         self.active_user = "Eco Guest"
+        self.last_ui_action = {"seq": 0, "action": ""}
         self.ws_clients: set[WebSocket] = set()
         self.loop: asyncio.AbstractEventLoop | None = None
         self.stop_event = asyncio.Event()
         self._bg_tasks: list[asyncio.Task] = []
         self.hw.on_bin_full_alert = self._on_bin_full
         self.hw.on_ir_trigger = self._on_ir_object_detected
+
+    def emit_ui_action(self, action: str) -> dict[str, Any]:
+        self.last_ui_action = {"seq": int(self.last_ui_action["seq"]) + 1, "action": action}
+        self.broadcast_threadsafe({"type": "ui_action", **self.last_ui_action})
+        return self.last_ui_action
 
     def broadcast_threadsafe(self, payload: dict[str, Any]) -> None:
         if not self.loop or self.loop.is_closed() or not self.ws_clients: return
@@ -153,7 +159,7 @@ class EcoPlatformContext:
             "telegram": self.telegram.get_status(),
             "metrics": db.get_metrics(),
             "leaderboard": db.get_leaderboard(20),
-            "active_user": self.active_user,
+            "active_user": self.active_user, "last_ui_action": self.last_ui_action,
             "latest_detection": self.vision.latest_result,
             "reported_baseline": cfg.REPORTED_BASELINE_METRICS,
             "routing_table": cfg.ROUTING_TABLE,

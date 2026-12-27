@@ -150,6 +150,10 @@ class EcoVoiceAssistant:
             return {"ok": True, "active_user": db.ensure_user(uname)}
         if name == "notify_telegram":
             return self.ctx.telegram.send_message_sync(f"🤖 <b>Eco Classify AI Voice:</b>\n{args.get('message', '')}", "voice_telegram")
+        if name == "control_camera":
+            act = str(args.get("action") or "open_mobile").lower()
+            res = self.ctx.emit_ui_action(act)
+            return {"ok": True, "camera_action": act, "seq": res["seq"]}
         if name == "explain_project":
             return {"project": "Eco Classify AI (STEM Menofia Group 20311)", "team": ["Haneen Hossam", "Jana Salama", "Salma Mohammed"], "reported_baseline": cfg.REPORTED_BASELINE_METRICS}
         return {"ok": False, "error": f"Unknown tool {name}"}
@@ -168,6 +172,12 @@ class EcoVoiceAssistant:
         tool_notes = []
         if any(k in low for k in ("stop conveyor", "stop motor", "وقف السير", "وقف الموتور", "power saving", "توفير الطاقة")):
             tool_notes.append(self._execute_tool("control_conveyor", {"action": "stop"}).get("message", ""))
+        elif any(k in low for k in ("open mobile", "mobile cam", "كاميرا الموبايل", "افتح الموبايل", "صور بالموبايل")):
+            self._execute_tool("control_camera", {"action": "open_mobile"}); tool_notes.append("Opened Mobile/Browser Camera")
+        elif any(k in low for k in ("open camera", "pi cam", "افتح الكاميرا", "شغل الكاميرا")):
+            self._execute_tool("control_camera", {"action": "open_pi"}); tool_notes.append("Opened Raspberry Pi Camera")
+        elif any(k in low for k in ("scan now", "analyze", "صور وحلل", "افحص الآن")):
+            self._execute_tool("control_camera", {"action": "scan"}); tool_notes.append("Triggered Hybrid AI Vision Scan")
         elif any(k in low for k in ("start conveyor", "run conveyor", "شغل السير", "شغل السيستم")):
             m = re.search(r"(\d{2,3})", low)
             tool_notes.append(self._execute_tool("control_conveyor", {"action": "start", "speed": int(m.group(1)) if m else None}).get("message", ""))
@@ -229,6 +239,7 @@ class EcoVoiceAssistant:
             types.FunctionDeclaration(name="get_leaderboard", description="Get recycling points leaderboard.", parameters=types.Schema(type="OBJECT", properties={})),
             types.FunctionDeclaration(name="switch_or_welcome_user", description="Welcome or switch active recycler.", parameters=types.Schema(type="OBJECT", properties={"name": types.Schema(type="STRING")}, required=["name"])),
             types.FunctionDeclaration(name="notify_telegram", description="Send operator alert on Telegram.", parameters=types.Schema(type="OBJECT", properties={"message": types.Schema(type="STRING")}, required=["message"])),
+            types.FunctionDeclaration(name="control_camera", description="Control dashboard camera: open_pi, open_mobile, scan, check_belt, toggle_auto, or close.", parameters=types.Schema(type="OBJECT", properties={"action": types.Schema(type="STRING")}, required=["action"])),
             types.FunctionDeclaration(name="explain_project", description="Get project stages & verified baseline metrics.", parameters=types.Schema(type="OBJECT", properties={})),
         ])]
         live_cfg = {"response_modalities": ["AUDIO"], "input_audio_transcription": {}, "output_audio_transcription": {}, "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": cfg.GEMINI_VOICE_NAME}}}, "system_instruction": self._build_system_prompt(), "tools": tools}
@@ -237,7 +248,7 @@ class EcoVoiceAssistant:
             try:
                 self.status = "CONNECTING"; self.ctx.broadcast_threadsafe({"type": "voice_status", "voice": self.get_status()})
                 async with client.aio.live.connect(model=model_name, config=live_cfg) as session:
-                    self.status = "LIVE"; self.ctx.broadcast_threadsafe({"type": "voice_status", "voice": self.get_status()})
+                    self.status = "LIVE"; self.ctx.broadcast_threadsafe({"type": "voice_status", "voice": self.get_status()}); self.push_live_prompt("[WELCOME] Greet the user warmly, briefly introduce Eco Classify AI (smart waste sorting with 4 streams, conveyor speed control, live camera & leaderboard), and ask how you can help!")
                     done_evt = asyncio.Event(); self.done_evt = done_evt
                     mic_q: asyncio.Queue = asyncio.Queue(maxsize=120); spk_q: queue.Queue = queue.Queue(maxsize=260)
                     flush_spk = threading.Event(); spk_state = {"audio": None, "pos": 0}

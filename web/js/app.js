@@ -20,7 +20,7 @@
     fullThreshold: 15,
     voiceLang: 'en',
     lastDetection: null,
-    activePage: 'overview',
+    activePage: 'overview', autoLive: false, autoTimer: null, autoState: 'READY', prevThumb: null, emptyTicks: 0, lastUiSeq: 0, autoBusy: false,
   };
   window.EcoState = S;
 
@@ -539,6 +539,7 @@
     applyVoiceStatus(st.voice);
     applyLeaderboard(st.leaderboard, st.active_user);
     if (st.latest_detection) applyDetection(st.latest_detection);
+    if (st.last_ui_action && st.last_ui_action.seq > S.lastUiSeq) handleUiAction(st.last_ui_action);
     if (st.reports) applyReports(st.reports);
     if (st.telegram) {
       if ($('set-tg-st')) $('set-tg-st').textContent = st.telegram.configured ? 'CONNECTED ✅' : 'Not Set';
@@ -635,6 +636,7 @@
       else if (m.type === 'chat_message') appendChat(m.role, m.text);
       else if (m.type === 'voice_status') applyVoiceStatus(m.voice);
       else if (m.type === 'toast') toast(m.message);
+      else if (m.type === 'ui_action') handleUiAction(m);
     };
   }
 
@@ -677,7 +679,77 @@
     else connectLiveSocket();
   }
 
+
+  function handleUiAction(actObj) {
+    if (!actObj || !actObj.action) return;
+    if (actObj.seq && actObj.seq <= S.lastUiSeq) return;
+    if (actObj.seq) S.lastUiSeq = actObj.seq;
+    const a = String(actObj.action).toLowerCase();
+    if (a === 'open_mobile' || a === 'mobile') { openPage('vision'); selectCameraMode('browser'); toast('🎙 Voice Assistant opened Mobile Camera!'); }
+    else if (a === 'open_pi' || a === 'pi') { openPage('vision'); selectCameraMode('pi'); toast('🎙 Voice Assistant opened Pi Camera!'); }
+    else if (a === 'scan' || a === 'classify') { openPage('vision'); analyzeCurrentFrame('classify'); }
+    else if (a === 'check_belt') { openPage('vision'); analyzeCurrentFrame('belt_check'); }
+    else if (a === 'toggle_auto') { openPage('vision'); toggleAutoLive(); }
+    else if (a === 'close' || a === 'stop') { stopCameras(); toast('🎙 Camera closed by Voice Assistant.'); }
+  }
+
+  function grabThumbDiff() {
+    const el = S.camMode === 'browser' ? $('browser-video') : (S.camMode === 'pi' ? $('pi-camera-stream') : null);
+    if (!el) return -1;
+    const w = el.videoWidth || el.naturalWidth || 0, h = el.videoHeight || el.naturalHeight || 0;
+    if (!w || !h) return -1;
+    const c = $('capture-canvas'); c.width = 48; c.height = 36;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    try { ctx.drawImage(el, 0, 0, 48, 36); } catch (_) { return -1; }
+    const data = ctx.getImageData(0, 0, 48, 36).data;
+    if (!S.prevThumb) { S.prevThumb = new Uint8ClampedArray(data); return 99; }
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 4) sum += Math.abs(data[i] - S.prevThumb[i]) + Math.abs(data[i+1] - S.prevThumb[i+1]) + Math.abs(data[i+2] - S.prevThumb[i+2]);
+    const diff = sum / ((data.length / 4) * 3);
+    S.prevThumb = new Uint8ClampedArray(data);
+    return diff;
+  }
+
+  function setAutoBadge(txt) {
+    if ($('auto-live-lock-badge')) $('auto-live-lock-badge').textContent = 'LOCK: ' + txt;
+  }
+
+  function toggleAutoLive() {
+    S.autoLive = !S.autoLive;
+    const btn = $('btn-auto-live');
+    if (btn) { btn.textContent = S.autoLive ? '🔴 Auto Live: ON' : '🟢 Auto Live: OFF'; btn.classList.toggle('button-primary', S.autoLive); }
+    clearInterval(S.autoTimer);
+    if (!S.autoLive) { S.autoState = 'READY'; S.prevThumb = null; setAutoBadge('OFF'); return; }
+    if (S.camMode === 'standby') selectCameraMode('pi');
+    S.autoState = 'READY'; S.emptyTicks = 0; S.prevThumb = null; setAutoBadge('READY (WATCHING)');
+    toast('Auto Live Detection ON with Smart Object Lock (no duplicate counting!).');
+    S.autoTimer = setInterval(async () => {
+      if (!S.autoLive || S.autoBusy || S.offlineCloud) return;
+      const diff = grabThumbDiff();
+      if (diff < 0) return;
+      if (S.autoState === 'LOCKED_SORTED') {
+        if (diff > 11) { S.emptyTicks = 0; setAutoBadge('OBJECT MOVING OUT...'); }
+        else { S.emptyTicks += 1; setAutoBadge(`CLEARING (${S.emptyTicks}/3)`); }
+        if (S.emptyTicks >= 3) { S.autoState = 'READY'; S.emptyTicks = 0; setAutoBadge('READY FOR NEXT ITEM'); }
+        return;
+      }
+      if (S.autoState === 'READY' && diff >= 10) {
+        S.autoBusy = true; setAutoBadge('SCANNING NEW ITEM...');
+        try {
+          await analyzeCurrentFrame('classify');
+          if (S.lastDetection && S.lastDetection.belt_has_item && S.lastDetection.final_category !== 'Unknown') {
+            S.autoState = 'LOCKED_SORTED'; S.emptyTicks = 0;
+            setAutoBadge('LOCKED (SORTING — NO DUPLICATE)');
+          } else {
+            setAutoBadge('EMPTY BELT (WATCHING)');
+          }
+        } finally { S.autoBusy = false; }
+      }
+    }, 900);
+  }
+
   window.EcoUI = {
+    toggleAutoLive,
     openPage, refreshState, refreshEvents, selectCameraMode, stopCameras, handleImageUpload, analyzeCurrentFrame,
     sendCmd, applyLab, submitLabOverrides, triggerSim, setActiveUser, sendChat, voiceAction, toggleVoiceLang,
     quickChat: (t) => sendChat(t),

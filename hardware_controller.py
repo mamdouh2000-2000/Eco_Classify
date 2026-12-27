@@ -195,7 +195,9 @@ class HardwareController:
 
         self.motor_state = "STOPPED"
         self.motor_speed = 0
-        self.motor_target_speed = int(cfg.get_float("MOTOR_DEFAULT_SPEED", 55.0))
+        self.motor_target_speed = int(cfg.get_float("MOTOR_DEFAULT_SPEED", 60.0))
+        self.sort_pre_delay_s = float(getattr(cfg, "SORT_PRE_DELAY_S", 2.0))
+        self.servo_target_angles = dict(getattr(cfg, "SERVO_TARGET_ANGLES", {1: 35, 2: 35, 3: 35}))
         self._pwm = None
 
         self.pca = PCA9685Driver()
@@ -341,7 +343,9 @@ class HardwareController:
 
     def start_conveyor(self, speed: int | None = None, source: str = "ui") -> dict[str, Any]:
         with self.lock:
-            spd = self.motor_target_speed if speed is None else max(10, min(100, int(speed)))
+            spd = self.motor_target_speed if speed is None else max(0, min(100, int(speed)))
+            if spd == 0:
+                return self.stop_conveyor(paused=False, source=source)
             self.motor_target_speed = spd
             if not self.hardware_outputs_enabled and not self.simulation_mode:
                 msg = "Hardware outputs are safely DISARMED. Arm Hardware Outputs or enable Simulation Mode first."
@@ -399,27 +403,34 @@ class HardwareController:
             return {"ok": False, "status": "NO_ROUTE", "message": f"No mechanical route for {category}."}
         if not self.hardware_outputs_enabled and not self.simulation_mode:
             return {"ok": False, "status": "DISARMED_REVIEW_ONLY", "message": f"Route {route['action']} queued in Review-Only mode."}
-        if route["servo_id"] is None:
-            self.active_sort_status = "METAL_PASSTHROUGH"
-            self.inductive_virtual_fusion = True
-            self.lcd.write("METAL -> BIN 04", "PASS-THROUGH OK ")
-            db.log_hardware_command("sort_metal", "PASS_THROUGH", source, "EXECUTED", "Metal pass-through (no servo actuation).")
-            return {"ok": True, "status": "EXECUTED", "action": "PASS_THROUGH", "servo_id": None, "message": "Metal routed via pass-through to Bin 04 (no servo)."}
-
-        servo_id = int(route["servo_id"])
-        delay_s = float(route["delay_s"])
+        servo_id = route["servo_id"]
+        pre_delay = float(getattr(self, "sort_pre_delay_s", 2.0))
 
         def _worker():
             try:
-                self.active_sort_status = f"ROUTING_{category.upper()}_S{servo_id}"
-                self.lcd.write(f"{category.upper()} -> BIN 0{route['bin_id']}", f"SERVO {servo_id} ACTIVE ")
-                if self.motor_state != "RUNNING":
-                    self.start_conveyor(self.motor_target_speed, source=f"sort_{source}")
-                if delay_s > 0:
-                    time.sleep(min(delay_s, 2.0))
-                self.set_servo_angle(servo_id, cfg.SERVO_PUSH_ANGLE, source=f"sort_{source}")
-                time.sleep(cfg.SERVO_HOLD_SECONDS)
-                self.set_servo_angle(servo_id, cfg.SERVO_HOME_ANGLE, source=f"sort_{source}")
+                # 1) صبر ثانيتين بعد الديتيكشن
+                self.active_sort_status = f"WAIT_{pre_delay:.0f}S_{category.upper()}"
+                self.lcd.write(f"DETECT: {category.upper()[:8]}", f"WAIT {pre_delay:.1f}S...     ")
+                if pre_delay > 0:
+                    time.sleep(pre_delay)
+                # 2) تثبيت السيرفو الصحيح على زاويته المضبوطة الأول (والمعدن يعدّي Pass-through)
+                if servo_id is None:
+                    self.inductive_virtual_fusion = True
+                    self.home_all_servos(source=f"sort_{source}")
+                    self.active_sort_status = "METAL_PASSTHROUGH"
+                    self.lcd.write("METAL -> BIN 04", "PASS-THROUGH OK ")
+                else:
+                    sid = int(servo_id)
+                    target_ang = float(self.servo_target_angles.get(sid, cfg.SERVO_PUSH_ANGLE))
+                    self.active_sort_status = f"ROUTING_{category.upper()}_S{sid}"
+                    self.set_servo_angle(sid, target_ang, source=f"sort_{source}")
+                    self.lcd.write(f"{category.upper()} -> BIN 0{route['bin_id']}", f"S{sid}={int(target_ang)}deg RUN {self.motor_target_speed}%")
+                    time.sleep(0.35)
+                # 3) تشغيل الجير موتور على 60% لتمرير القطعة ثم إرجاع السيرفو لـ 90 درجة
+                self.start_conveyor(self.motor_target_speed or 60, source=f"sort_{source}")
+                time.sleep(float(getattr(cfg, "SERVO_HOLD_SECONDS", 3.0)))
+                if servo_id is not None:
+                    self.set_servo_angle(int(servo_id), cfg.SERVO_HOME_ANGLE, source=f"sort_{source}")
                 self.active_sort_status = "IDLE"
                 self.lcd.write("SORT COMPLETE", f"LAST: {category.upper():<10}")
             except Exception as exc:
@@ -429,7 +440,7 @@ class HardwareController:
         threading.Thread(target=_worker, name=f"Sort_{category}", daemon=True).start()
         return {
             "ok": True, "status": "EXECUTED", "action": route["action"], "servo_id": servo_id,
-            "message": f"{category} sorting triggered -> Servo {servo_id} (CH {route['servo_channel']}) to {route['bin_name']}.",
+            "message": f"{category} sorting scheduled (2s wait -> lock gate -> belt {self.motor_target_speed}% -> {route['bin_name']}).",
         }
 
     def apply_manual_lab(self, patch: dict[str, Any]) -> dict[str, Any]:
